@@ -38,6 +38,11 @@ Useful npm scripts:
 - `ThemeProvider` in `src/theme/ThemeProvider.tsx` exposes a light/dark color system backed by the OS preference, with manual overrides and helpers via `useTheme()`.
 - `src/screens/HomeScreen.tsx` demonstrates how to consume theme colors and toggle between modes.
 
+## Navigation
+
+- `src/navigation/AppNavigator.tsx` wires up React Navigation with a bottom tab bar (Home + Settings).
+- Tabs inherit the app theme colors, and you can add more routes by updating the navigator and creating screens in `src/screens/`.
+
 ## Project structure
 
 ```
@@ -46,6 +51,7 @@ src/
   debug/               # Reactotron configuration
   error/               # Error boundary + handlers
   screens/             # Screen components
+  navigation/          # Navigation container and tab navigator
   theme/               # Theme system and hooks
   __tests__/           # Jest tests
 ```

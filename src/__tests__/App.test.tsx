@@ -19,4 +19,12 @@ describe('App', () => {
 
     expect(getByText(/Switch to light mode/i)).toBeTruthy();
   });
+
+  it('allows navigating to the settings tab', async () => {
+    const { getByText, findByText } = render(<App />);
+
+    fireEvent.press(getByText('Settings'));
+
+    await expect(findByText(/placeholder screen/i)).resolves.toBeTruthy();
+  });
 });

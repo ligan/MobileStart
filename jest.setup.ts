@@ -19,6 +19,16 @@ jest.mock('react-native/Libraries/Utilities/DevSettings', () => ({
   addMenuItem: jest.fn(),
 }));
 
+jest.mock('react-native-reanimated', () => {
+  const Reanimated = require('react-native-reanimated/mock');
+  Reanimated.default.call = () => {};
+  return Reanimated;
+});
+
+jest.mock('@expo/vector-icons', () => ({
+  Ionicons: () => null,
+}));
+
 // Silence noisy React Native warnings during testing.
 const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
 const error = jest.spyOn(console, 'error').mockImplementation(() => {});

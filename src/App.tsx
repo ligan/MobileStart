@@ -3,7 +3,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ErrorBoundary, initializeErrorHandling } from '@/error';
 import { ThemeProvider } from '@/theme';
-import { HomeScreen } from '@/screens/HomeScreen';
+import { AppNavigator } from '@/navigation';
 
 export default function App() {
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function App() {
     <SafeAreaProvider>
       <ThemeProvider>
         <ErrorBoundary>
-          <HomeScreen />
+          <AppNavigator />
         </ErrorBoundary>
       </ThemeProvider>
     </SafeAreaProvider>

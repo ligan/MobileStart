@@ -1,9 +1,13 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import { useNavigation } from '@react-navigation/native';
 
 import { useTheme } from '@/theme';
+import type { MainTabParamList } from '@/navigation';
 
 export function HomeScreen() {
   const { colors, colorScheme, preference, setPreference, toggleScheme } = useTheme();
+  const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
 
   const nextSchemeLabel = colorScheme === 'dark' ? 'light' : 'dark';
 
@@ -51,6 +55,16 @@ export function HomeScreen() {
           <Text style={[styles.note, { color: colors.textSecondary }]}>
             Edit <Text style={styles.code}>src/screens/HomeScreen.tsx</Text> to start building your app.
           </Text>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => navigation.navigate('Settings')}
+            style={({ pressed }) => [
+              styles.linkButton,
+              { opacity: pressed ? 0.6 : 1 },
+            ]}
+          >
+            <Text style={[styles.linkLabel, { color: colors.accent }]}>Go to settings</Text>
+          </Pressable>
         </View>
       </View>
     </View>
@@ -135,5 +149,12 @@ const styles = StyleSheet.create({
   },
   code: {
     fontFamily: 'Courier',
+  },
+  linkButton: {
+    marginTop: 12,
+  },
+  linkLabel: {
+    fontSize: 15,
+    fontWeight: '600',
   },
 });
